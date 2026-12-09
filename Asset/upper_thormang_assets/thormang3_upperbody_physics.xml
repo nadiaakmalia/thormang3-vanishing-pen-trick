@@ -1,0 +1,83 @@
+<mujoco model="thormang3_upperbody_physics_preview">
+  <!-- UNCALIBRATED simulation servos; these are NOT Dynamixel/SEED specifications.
+       Finger servos are independent: real SEED coupling is not modelled.
+       The pen remains rigidly attached to the thumb and non-colliding.
+       The Python runner disables all inherited body gravcomp before stepping. -->
+  <include file="thormang3_upperbody_scene_revised.xml"/>
+  <default>
+    <default class="sim_arm_servo">
+      <position kp="300" kv="30" forcelimited="true" forcerange="-20.7 20.7"/>
+    </default>
+    <default class="sim_wrist_servo">
+      <position kp="40" kv="3" forcelimited="true" forcerange="-3 3"/>
+    </default>
+    <default class="sim_finger_servo">
+      <position kp="5" kv="0.1" forcelimited="true" forcerange="-0.3 0.3"/>
+    </default>
+    <default class="sim_head_servo">
+      <position kp="40" kv="4" forcelimited="true" forcerange="-3 3"/>
+    </default>
+    <default class="sim_torso_servo">
+      <position kp="300" kv="30" forcelimited="true" forcerange="-30 30"/>
+    </default>
+  </default>
+  <actuator>
+    <position name="servo_torso_y" joint="torso_y" class="sim_torso_servo"/>
+    <position name="servo_head_y" joint="head_y" class="sim_head_servo"/>
+    <position name="servo_head_p" joint="head_p" class="sim_head_servo"/>
+    <position name="servo_l_arm_sh_p1" joint="l_arm_sh_p1" class="sim_arm_servo"/>
+    <position name="servo_l_arm_sh_r" joint="l_arm_sh_r" class="sim_arm_servo"/>
+    <position name="servo_l_arm_sh_p2" joint="l_arm_sh_p2" class="sim_arm_servo"/>
+    <position name="servo_l_arm_el_y" joint="l_arm_el_y" class="sim_arm_servo"/>
+    <position name="servo_l_forearm:1--base:1" joint="l_forearm:1--base:1" class="sim_wrist_servo"/>
+    <position name="servo_l_palm_axis:1--forearm:1" joint="l_palm_axis:1--forearm:1" class="sim_wrist_servo"/>
+    <position name="servo_l_palmL:1--palm_axis:1" joint="l_palmL:1--palm_axis:1" class="sim_wrist_servo"/>
+    <position name="servo_l_Index_Proximal--palmL:1" joint="l_Index_Proximal--palmL:1" class="sim_finger_servo"/>
+    <position name="servo_l_Index_Middle--Index_Proximal" joint="l_Index_Middle--Index_Proximal" class="sim_finger_servo"/>
+    <position name="servo_l_Index_Distal--Index_Middle" joint="l_Index_Distal--Index_Middle" class="sim_finger_servo"/>
+    <position name="servo_l_Thumb_axis--palmL:1" joint="l_Thumb_axis--palmL:1" class="sim_finger_servo"/>
+    <position name="servo_l_Thumb_Methacarpal--Thumb_axis" joint="l_Thumb_Methacarpal--Thumb_axis" class="sim_finger_servo"/>
+    <position name="servo_l_Thumb_Proximal--Thumb_Methacarpal" joint="l_Thumb_Proximal--Thumb_Methacarpal" class="sim_finger_servo"/>
+    <position name="servo_l_Thumb_Distal--Thumb_Proximal" joint="l_Thumb_Distal--Thumb_Proximal" class="sim_finger_servo"/>
+    <position name="servo_l_Small_Proximal--palmL:1" joint="l_Small_Proximal--palmL:1" class="sim_finger_servo"/>
+    <position name="servo_l_Small_Middle--Small_Proximal" joint="l_Small_Middle--Small_Proximal" class="sim_finger_servo"/>
+    <position name="servo_l_Small_Distal--Small_Middle" joint="l_Small_Distal--Small_Middle" class="sim_finger_servo"/>
+    <position name="servo_l_Middle_Proximal--palmL:1" joint="l_Middle_Proximal--palmL:1" class="sim_finger_servo"/>
+    <position name="servo_l_Middle_Middle--Middle_Proximal" joint="l_Middle_Middle--Middle_Proximal" class="sim_finger_servo"/>
+    <position name="servo_l_Middle_Distal--Middle_Middle" joint="l_Middle_Distal--Middle_Middle" class="sim_finger_servo"/>
+    <position name="servo_l_Ring_Proximal--palmL:1" joint="l_Ring_Proximal--palmL:1" class="sim_finger_servo"/>
+    <position name="servo_l_Ring_Middle--Ring_Proximal" joint="l_Ring_Middle--Ring_Proximal" class="sim_finger_servo"/>
+    <position name="servo_l_Ring_Distal--Ring_Middle" joint="l_Ring_Distal--Ring_Middle" class="sim_finger_servo"/>
+    <position name="servo_r_arm_sh_p1" joint="r_arm_sh_p1" class="sim_arm_servo"/>
+    <position name="servo_r_arm_sh_r" joint="r_arm_sh_r" class="sim_arm_servo"/>
+    <position name="servo_r_arm_sh_p2" joint="r_arm_sh_p2" class="sim_arm_servo"/>
+    <position name="servo_r_arm_el_y" joint="r_arm_el_y" class="sim_arm_servo"/>
+    <position name="servo_r_forearm:1--base:1" joint="r_forearm:1--base:1" class="sim_wrist_servo"/>
+    <position name="servo_r_palm_axis:1--forearm:1" joint="r_palm_axis:1--forearm:1" class="sim_wrist_servo"/>
+    <position name="servo_r_palm--palm_axis:1" joint="r_palm--palm_axis:1" class="sim_wrist_servo"/>
+    <position name="servo_r_Index_Proximal--palm" joint="r_Index_Proximal--palm" class="sim_finger_servo"/>
+    <position name="servo_r_Index_Middle--Index_Proximal" joint="r_Index_Middle--Index_Proximal" class="sim_finger_servo"/>
+    <position name="servo_r_Index_Distal--Index_Middle" joint="r_Index_Distal--Index_Middle" class="sim_finger_servo"/>
+    <position name="servo_r_Small_Proximal--palm" joint="r_Small_Proximal--palm" class="sim_finger_servo"/>
+    <position name="servo_r_Small_Middle--Small_Proximal" joint="r_Small_Middle--Small_Proximal" class="sim_finger_servo"/>
+    <position name="servo_r_Small_Distal--Small_Middle" joint="r_Small_Distal--Small_Middle" class="sim_finger_servo"/>
+    <position name="servo_r_Ring_Proximal--palm" joint="r_Ring_Proximal--palm" class="sim_finger_servo"/>
+    <position name="servo_r_Ring_Middle--Ring_Proximal" joint="r_Ring_Middle--Ring_Proximal" class="sim_finger_servo"/>
+    <position name="servo_r_Ring_Distal--Ring_Middle" joint="r_Ring_Distal--Ring_Middle" class="sim_finger_servo"/>
+    <position name="servo_r_Thumb_axis--palm" joint="r_Thumb_axis--palm" class="sim_finger_servo"/>
+    <position name="servo_r_Thumb_Methacarpal--Thumb_axis" joint="r_Thumb_Methacarpal--Thumb_axis" class="sim_finger_servo"/>
+    <position name="servo_r_Thumb_Proximal--Thumb_Methacarpal" joint="r_Thumb_Proximal--Thumb_Methacarpal" class="sim_finger_servo"/>
+    <position name="servo_r_Thumb_Distal--Thumb_Proximal" joint="r_Thumb_Distal--Thumb_Proximal" class="sim_finger_servo"/>
+    <position name="servo_r_Middle_Proximal--palm" joint="r_Middle_Proximal--palm" class="sim_finger_servo"/>
+    <position name="servo_r_Middle_Middle--Middle_Proximal" joint="r_Middle_Middle--Middle_Proximal" class="sim_finger_servo"/>
+    <position name="servo_r_Middle_Distal--Middle_Middle" joint="r_Middle_Distal--Middle_Middle" class="sim_finger_servo"/>
+  </actuator>
+  <contact>
+    <!-- Meshes overlap at the assembled wrist/hand seams even at relaxed home. -->
+    <exclude body1="l_forearm:1" body2="l_palmL:1"/>
+    <exclude body1="l_palmL:1" body2="l_Thumb_Methacarpal"/>
+    <exclude body1="r_forearm:1" body2="r_palm"/>
+    <exclude body1="r_palm" body2="r_Thumb_Methacarpal"/>
+  </contact>
+</mujoco>
+

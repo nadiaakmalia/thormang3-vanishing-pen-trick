@@ -1,0 +1,306 @@
+<mujoco model="thormang3_upperbody_scene">
+  <compiler angle="radian" />
+  <statistic center="0 0 0.65" extent="1.70" />
+  <option timestep="0.002" iterations="50" solver="Newton" tolerance="1e-10" /><visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.6 0.6 0.6" specular="0.2 0.2 0.2" />
+    <rgba haze="0.15 0.25 0.35 1" />
+    <global azimuth="180" elevation="-8" />
+  </visual>
+  <asset>
+    <mesh name="robotis_pelvis_link" content_type="model/obj" file="meshes/robotis_pelvis_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_chest_link" content_type="model/obj" file="meshes/robotis_chest_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_head_y_link" content_type="model/obj" file="meshes/robotis_head_y_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_head_p_link" content_type="model/obj" file="meshes/robotis_head_p_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_l_arm_sh_p1_link" content_type="model/obj" file="meshes/robotis_l_arm_sh_p1_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_l_arm_sh_r_link" content_type="model/obj" file="meshes/robotis_l_arm_sh_r_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_l_arm_sh_p2_link" content_type="model/obj" file="meshes/robotis_l_arm_sh_p2_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_l_arm_el_y_link" content_type="model/obj" file="meshes/robotis_l_arm_el_y_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_r_arm_sh_p1_link" content_type="model/obj" file="meshes/robotis_r_arm_sh_p1_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_r_arm_sh_r_link" content_type="model/obj" file="meshes/robotis_r_arm_sh_r_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_r_arm_sh_p2_link" content_type="model/obj" file="meshes/robotis_r_arm_sh_p2_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="robotis_r_arm_el_y_link" content_type="model/obj" file="meshes/robotis_r_arm_el_y_link.obj" scale="0.001 0.001 0.001" />
+    <mesh name="base" content_type="model/stl" file="../left_hand/meshes/base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="forearm" content_type="model/stl" file="../left_hand/meshes/forearm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="palm_axis" content_type="model/stl" file="../left_hand/meshes/palm_axis.stl" scale="0.001 0.001 0.001" />
+    <mesh name="palmL" content_type="model/stl" file="../left_hand/meshes/palmL.stl" scale="0.001 0.001 0.001" />
+    <mesh name="phalanx" content_type="model/stl" file="../left_hand/meshes/phalanx.stl" scale="0.001 0.001 0.001" />
+    <mesh name="tip" content_type="model/stl" file="../left_hand/meshes/tip.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumb base" content_type="model/stl" file="../left_hand/meshes/thumb base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumb_phalanx" content_type="model/stl" file="../left_hand/meshes/thumb_phalanx.stl" scale="0.001 0.001 0.001" />
+    <mesh name="palm axis" content_type="model/stl" file="../right_hand/meshes/palm axis.stl" scale="0.001 0.001 0.001" />
+    <mesh name="palm assembly" content_type="model/stl" file="../right_hand/meshes/palm assembly.stl" scale="0.001 0.001 0.001" />
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.15 0.2" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <material name="robot_metal" rgba="0.8 0.8 0.82 1" specular="0.3" shininess="0.5" />
+    <material name="hand_mat" rgba="0.75 0.75 0.78 1" specular="0.4" shininess="0.6" />
+  </asset>
+  <worldbody>
+    <!-- Aluminium profile: dua kaki kiri-kanan dan crossbar bawah. -->
+    <geom name="torso_stand_left" type="box" pos="0 0.10 0.308" size="0.025 0.025 0.308" rgba="0.62 0.65 0.68 1" />
+    <geom name="torso_stand_right" type="box" pos="0 -0.10 0.308" size="0.025 0.025 0.308" rgba="0.62 0.65 0.68 1" />
+    <geom name="torso_stand_top" type="box" pos="0 0 0.591" size="0.025 0.125 0.025" rgba="0.72 0.75 0.78 1" />
+    <!-- Adapter bracket 3D-printed berbentuk trapesium di bawah Dynamixel. -->
+    <geom name="torso_mount_bottom" type="box" pos="0 0 0.616" size="0.045 0.08 0.012" rgba="0.08 0.09 0.10 1" />
+    <geom name="torso_mount_top" type="box" pos="0 0 0.630" size="0.050 0.050 0.014" rgba="0.08 0.09 0.10 1" />
+    <geom name="torso_mount_left_brace" type="box" pos="0 0.065 0.629" quat="0.949 0.316 0 0" size="0.045 0.014 0.013" rgba="0.08 0.09 0.10 1" />
+    <geom name="torso_mount_right_brace" type="box" pos="0 -0.065 0.629" quat="0.949 -0.316 0 0" size="0.045 0.014 0.013" rgba="0.08 0.09 0.10 1" />
+    <body name="torso_stand_root" pos="0 0 0.50">
+    <body name="chest_link" pos="0 0 0.1705" gravcomp="1">
+      <inertial pos="-0.007 0 0.109" quat="0.707107 0.707107 0 0" mass="5.383" diaginertia="0.0471 0.03094 0.02554" />
+      <joint name="torso_y" range="-1.88496 1.88496" actuatorfrcrange="-50 50" damping="2.0" />
+      <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_chest_link" />
+      <body name="head_y_link" pos="0 0 0.229" gravcomp="1">
+        <inertial pos="0 0 0" mass="0.087" diaginertia="0.0001 0.0001 0.0001" />
+        <joint name="head_y" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" />
+        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_head_y_link" />
+        <body name="head_p_link" pos="0 -0.045 0.039" gravcomp="1">
+          <inertial pos="0.00156258 0.00104516 0.00247677" quat="0.705765 -0.0177016 0.291679 0.645372" mass="0.775" diaginertia="0.00128488 0.00124333 0.00108611" />
+          <joint name="head_p" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 1 0" />
+          <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_head_p_link" />
+        </body>
+      </body>
+      <body name="l_arm_sh_p1_link" pos="0 0.152 0.16" gravcomp="1">
+        <inertial pos="-0.003 0.02 -0.005" quat="0.290774 0.644555 0.290774 0.644555" mass="0.194" diaginertia="0.000615311 0.000534689 0.00018" />
+        <joint name="l_arm_sh_p1" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 1 0" />
+        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_l_arm_sh_p1_link" />
+        <body name="l_arm_sh_r_link" pos="0.057 0.06 -0.039" gravcomp="1">
+          <inertial pos="-0.06 0.002 0" quat="0 0.707107 0 0.707107" mass="0.875" diaginertia="0.00113 0.00112 0.00043" />
+          <joint name="l_arm_sh_r" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="-1 0 0" />
+          <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_l_arm_sh_r_link" />
+          <body name="l_arm_sh_p2_link" pos="-0.057 0.033 0" gravcomp="1">
+            <inertial pos="0 0.073 0" quat="0.698211 0.715544 0.0117076 -0.0189807" mass="1.122" diaginertia="0.00277063 0.00255056 0.000898812" />
+            <joint name="l_arm_sh_p2" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 1 0" />
+            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_l_arm_sh_p2_link" />
+            <body name="l_arm_el_y_link" pos="0.03 0.187 0.057" gravcomp="1">
+              <inertial pos="0.0426857 0.0120931 -0.0579946" quat="0.44702 0.434151 0.551136 0.55492" mass="1.36407" diaginertia="0.005957 0.00540695 0.00128946" />
+              <joint name="l_arm_el_y" range="-1.25664 1.25664" actuatorfrcrange="-50 50" damping="2.0" axis="0 0 -1" />
+              <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_l_arm_el_y_link" />
+              <geom pos="0.175499 0.03 -0.0569064" quat="1.28231e-09 0.699716 -1.25592e-09 0.714421" type="mesh" rgba="0.75 0.75 0.75 1" mesh="base" />
+              <body name="l_forearm:1" pos="0.172 0.03 -0.0569792" quat="-0.505172 0.505172 -0.494774 -0.494774" gravcomp="1">
+                <inertial pos="1.87963e-07 -0.0656522 -0.00271352" quat="0.498346 0.501671 -0.501575 0.498397" mass="0.740385" diaginertia="0.00146215 0.00130925 0.000680264" />
+                <joint name="l_forearm:1--base:1" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 -1 0" />
+                <geom type="mesh" rgba="0.75 0.75 0.75 1" mesh="forearm" />
+                <body name="l_palm_axis:1" pos="0 -0.165 -0.01275" gravcomp="1">
+                  <inertial pos="0 0.008585 0.0125" quat="0 0.707107 0 0.707107" mass="0.0509809" diaginertia="1.88432e-05 1.37535e-05 9.79681e-06" />
+                  <joint name="l_palm_axis:1--forearm:1" range="-0.785398 0.785398" actuatorfrcrange="-50 50" damping="2.0" axis="0 0 -1" />
+                  <geom pos="0 0 0.0125" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="palm_axis" />
+                  <body name="l_palmL:1" pos="-0.0265 0 0.0125" quat="0 0 1 0" gravcomp="1">
+                    <inertial pos="-0.0063987 -0.040539 0.0106004" quat="-0.298637 0.576823 0.0808626 0.756011" mass="0.0826631" diaginertia="0.000100826 8.26327e-05 3.65837e-05" />
+                    <joint name="l_palmL:1--palm_axis:1" range="-0.785398 0.785398" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                    <geom pos="-0.0265 0 0" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="palmL" />
+                    <body name="l_Index_Proximal" pos="0.015314 -0.080697 0.00509984" quat="0.63682 -0.764847 -0.094633 -0.022682" gravcomp="1">
+                      <inertial pos="-0.00506276 -0.000180391 -0.0109167" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="l_Index_Proximal--palmL:1" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506252 0 -0.0129374" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="l_Index_Middle" pos="6.24408e-05 0 -0.0258753" gravcomp="1">
+                        <inertial pos="-0.00506275 -0.000180449 -0.0109167" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="l_Index_Middle--Index_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506251 0 -0.0129375" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="l_Index_Distal" pos="6.25784e-05 -2.11835e-07 -0.0258743" gravcomp="1">
+                          <inertial pos="-0.00505699 -0.00237036 -0.0113154" quat="0.699993 -0.104764 0.104252 0.698688" mass="0.00486055" diaginertia="4.89804e-07 4.61031e-07 2.87899e-07" />
+                          <joint name="l_Index_Distal--Index_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506254 1.43998e-07 -3.82708e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="l_Thumb_axis" pos="-0.0078751 -0.035115 0.00101669" quat="0.0219828 -0.681034 0.190245 -0.706765" gravcomp="1">
+                      <inertial pos="7.82135e-07 -0.0127288 0.0077995" quat="0.90682 0.421512 -0.00114761 0.00208364" mass="0.00876232" diaginertia="7.9766e-07 7.76944e-07 4.56571e-07" />
+                      <joint name="l_Thumb_axis--palmL:1" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="0 0.866025 -0.5" />
+                      <geom pos="2.08727e-07 -0.0143541 0.0211785" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb base" />
+                      <body name="l_Thumb_Methacarpal" pos="-0.005125 -0.0143548 0.0211784" quat="0 1 0 0" gravcomp="1">
+                        <inertial pos="0.00506177 -0.000203858 -0.00873386" quat="0.707662 0.0382635 -0.0379957 0.70449" mass="0.00441372" diaginertia="4.34031e-07 4.06754e-07 1.50155e-07" />
+                        <joint name="l_Thumb_Methacarpal--Thumb_axis" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="0.00506268 -5.69675e-07 -0.0107931" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb_phalanx" />
+                        <body name="l_Thumb_Proximal" pos="-0.000562286 -6.82919e-07 -0.0215861" gravcomp="1">
+                          <inertial pos="0.00506177 -0.00020386 -0.00873386" quat="0.707662 0.0382635 -0.0379957 0.70449" mass="0.00441372" diaginertia="4.34031e-07 4.06754e-07 1.50155e-07" />
+                          <joint name="l_Thumb_Proximal--Thumb_Methacarpal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="0.00506239 3.57868e-07 -0.0107929" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb_phalanx" />
+                          <body name="l_Thumb_Distal" pos="-6.26115e-05 3.61581e-07 -0.021586" gravcomp="1">
+                            <inertial pos="0.00506794 -0.00237017 -0.0113149" quat="0.699993 -0.104764 0.104252 0.698688" mass="0.00486055" diaginertia="4.89804e-07 4.61031e-07 2.87899e-07" />
+                            <joint name="l_Thumb_Distal--Thumb_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                            <geom pos="0.00506246 1.15544e-07 0" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                            
+                            <geom name="l_pen_body" type="cylinder" size="0.0040 0.070" pos="0.0203 0.0026 0.0739" quat="0.9961 0.0100 0.0880 0.0000" rgba="0.1 0.2 0.85 1" mass="0.006" contype="0" conaffinity="0" /><site name="l_pen_tip_site" pos="0.005 0.008 -0.010" size="0.003" /></body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="l_Small_Proximal" pos="-0.0591609 -0.07417 0.00246184" quat="0.632086 -0.765108 0.122321 -0.0107018" gravcomp="1">
+                      <inertial pos="-0.00506269 -0.000180281 -0.0109173" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="l_Small_Proximal--palmL:1" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506242 0 -0.0129379" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="l_Small_Middle" pos="6.25112e-05 0 -0.0258752" gravcomp="1">
+                        <inertial pos="-0.00506269 -0.000180262 -0.0109173" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="l_Small_Middle--Small_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506232 0 -0.0129379" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="l_Small_Distal" pos="6.26027e-05 0 -0.0258752" gravcomp="1">
+                          <inertial pos="-0.00505708 -0.00237055 -0.0113148" quat="0.699993 -0.104764 0.104252 0.698688" mass="0.00486055" diaginertia="4.89804e-07 4.61031e-07 2.87899e-07" />
+                          <joint name="l_Small_Distal--Small_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506253 0 0" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="l_Middle_Proximal" pos="-0.0095654 -0.082818 0.00164059" quat="0.642176 -0.765315 -0.0334144 -0.028038" gravcomp="1">
+                      <inertial pos="-0.00506285 -0.00018027 -0.0109174" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="l_Middle_Proximal--palmL:1" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506247 0 -0.0129379" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="l_Middle_Middle" pos="6.25377e-05 0 -0.025875" gravcomp="1">
+                        <inertial pos="-0.00506285 -0.00018027 -0.0109174" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="l_Middle_Middle--Middle_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506257 0 -0.0129379" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="l_Middle_Distal" pos="6.24372e-05 0 -0.025875" gravcomp="1">
+                          <inertial pos="-0.00505695 -0.00237044 -0.0113154" quat="0.699993 -0.104764 0.104252 0.698688" mass="0.00486055" diaginertia="4.89804e-07 4.61031e-07 2.87899e-07" />
+                          <joint name="l_Middle_Distal--Middle_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506247 0 -3.80222e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="l_Ring_Proximal" pos="-0.034442 -0.082386 0.00076556" quat="0.640102 -0.765866 0.0606959 -0.00595471" gravcomp="1">
+                      <inertial pos="-0.00506275 -0.000180217 -0.0109177" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="l_Ring_Proximal--palmL:1" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506241 1.38825e-07 -0.0129383" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="l_Ring_Middle" pos="6.25091e-05 0 -0.0258749" gravcomp="1">
+                        <inertial pos="-0.00506273 -0.000180209 -0.0109177" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="l_Ring_Middle--Ring_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506239 1.4693e-07 -0.0129383" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="l_Ring_Distal" pos="6.25316e-05 1.76553e-07 -0.0258759" gravcomp="1">
+                          <inertial pos="-0.00505698 -0.00237069 -0.0113144" quat="0.699993 -0.104764 0.104252 0.698688" mass="0.00486055" diaginertia="4.89804e-07 4.61031e-07 2.87899e-07" />
+                          <joint name="l_Ring_Distal--Ring_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506254 -1.36101e-07 7.35729e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="r_arm_sh_p1_link" pos="0 -0.152 0.16" gravcomp="1">
+        <inertial pos="-0.003 -0.02 -0.005" quat="0.644555 0.290774 0.644555 0.290774" mass="0.194" diaginertia="0.000615311 0.000534689 0.00018" />
+        <joint name="r_arm_sh_p1" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 -1 0" />
+        <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_r_arm_sh_p1_link" />
+        <body name="r_arm_sh_r_link" pos="0.057 -0.06 -0.039" gravcomp="1">
+          <inertial pos="-0.06 -0.002 0" quat="0 0.707107 0 0.707107" mass="0.875" diaginertia="0.00113 0.00112 0.00043" />
+          <joint name="r_arm_sh_r" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="-1 0 0" />
+          <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_r_arm_sh_r_link" />
+          <body name="r_arm_sh_p2_link" pos="-0.057 -0.033 0" gravcomp="1">
+            <inertial pos="0 -0.073 0" quat="0.715544 0.698211 0.0189807 -0.0117076" mass="1.122" diaginertia="0.00277063 0.00255056 0.000898812" />
+            <joint name="r_arm_sh_p2" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 -1 0" />
+            <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_r_arm_sh_p2_link" />
+            <body name="r_arm_el_y_link" pos="0.03 -0.187 0.057" gravcomp="1">
+              <inertial pos="0.0426857 -0.0120936 -0.0579946" quat="0.554924 0.551139 0.434147 0.447015" mass="1.36407" diaginertia="0.00595703 0.00540697 0.00128945" />
+              <joint name="r_arm_el_y" range="-1.25664 1.25664" actuatorfrcrange="-50 50" damping="2.0" axis="0 0 -1" />
+              <geom type="mesh" rgba="0.7 0.7 0.7 1" mesh="robotis_r_arm_el_y_link" />
+              <geom pos="0.175499 -0.03 -0.0569064" quat="1.28231e-09 0.699716 -1.25592e-09 0.714421" type="mesh" rgba="0.75 0.75 0.75 1" mesh="base" />
+              <body name="r_forearm:1" pos="0.172 -0.03 -0.0569792" quat="-0.505172 0.505172 -0.494774 -0.494774" gravcomp="1">
+                <inertial pos="1.87963e-07 -0.0656522 -0.00271352" quat="0.498346 0.501671 -0.501575 0.498397" mass="0.740385" diaginertia="0.00146215 0.00130925 0.000680264" />
+                <joint name="r_forearm:1--base:1" range="-1.5708 1.5708" actuatorfrcrange="-50 50" damping="2.0" axis="0 -1 0" />
+                <geom type="mesh" rgba="0.75 0.75 0.75 1" mesh="forearm" />
+                <body name="r_palm_axis:1" pos="0 -0.165 -0.01275" gravcomp="1">
+                  <inertial pos="0 0.008585 0.0125" quat="0 0.707107 0 0.707107" mass="0.0509809" diaginertia="1.88432e-05 1.37535e-05 9.79681e-06" />
+                  <joint name="r_palm_axis:1--forearm:1" range="-0.785398 0.785398" actuatorfrcrange="-50 50" damping="2.0" />
+                  <geom pos="0 0 0.0125" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="palm axis" />
+                  <body name="r_palm" pos="0.0265 0 0.0125" quat="0.764847 0.63682 0.022682 -0.094633" gravcomp="1">
+                    <inertial pos="-0.0428433 -0.00466111 0.0454719" quat="0.48276 0.542533 0.210306 0.654502" mass="0.0820994" diaginertia="9.95214e-05 8.17343e-05 3.63353e-05" />
+                    <joint name="r_palm--palm_axis:1" range="-0.785398 0.785398" actuatorfrcrange="-50 50" damping="0.2" axis="-0.98106 -0.173648 0.0858319" />
+                    <geom pos="-0.0586362 -0.00572413 0.0653212" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="palm assembly" />
+                    <body name="r_Index_Proximal" pos="-0.0482113 -0.0207166 0.0857786" quat="0 1 0 0" gravcomp="1">
+                      <inertial pos="-0.00506278 -0.000180346 -0.0109169" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="r_Index_Proximal--palm" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506263 -1.44878e-07 -0.0129367" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="r_Index_Middle" pos="6.24645e-05 0 -0.0258748" gravcomp="1">
+                        <inertial pos="-0.00506279 -0.000180375 -0.0109169" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="r_Index_Middle--Index_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506242 0 -0.0129376" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="r_Index_Distal" pos="6.2463e-05 0 -0.0258748" gravcomp="1">
+                          <inertial pos="-0.00452224 -0.00262003 -0.0121245" quat="0.634633 -0.0915234 0.0968285 0.761242" mass="0.00650951" diaginertia="5.45458e-07 5.01126e-07 3.14326e-07" />
+                          <joint name="r_Index_Distal--Index_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506253 0 4.01497e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="r_Small_Proximal" pos="0.0235505 -0.00577399 0.0699045" quat="-0.00757449 -0.976383 -0.173483 0.128543" gravcomp="1">
+                      <inertial pos="-0.00506278 -0.00018031 -0.0109171" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="r_Small_Proximal--palm" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506256 0 -0.0129378" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="r_Small_Middle" pos="6.24423e-05 0 -0.0258752" gravcomp="1">
+                        <inertial pos="-0.00506278 -0.00018031 -0.0109171" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="r_Small_Middle--Small_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506255 0 -0.0129378" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="r_Small_Distal" pos="6.2445e-05 0 -0.0258753" gravcomp="1">
+                          <inertial pos="-0.00452232 -0.00262 -0.0121245" quat="0.634633 -0.0915234 0.0968285 0.761242" mass="0.00650951" diaginertia="5.45458e-07 5.01126e-07 3.14326e-07" />
+                          <joint name="r_Small_Distal--Small_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506244 0 0" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="r_Ring_Proximal" pos="0.000973217 -0.0139442 0.0805959" quat="-7.86943e-05 -0.987791 -0.129626 0.0864102" gravcomp="1">
+                      <inertial pos="-0.00506284 -0.000180314 -0.0109171" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="r_Ring_Proximal--palm" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506248 0 -0.0129378" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="r_Ring_Middle" pos="6.24428e-05 0 -0.0258755" gravcomp="1">
+                        <inertial pos="-0.00506274 -0.000180305 -0.0109171" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="r_Ring_Middle--Ring_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506238 -1.10193e-07 -0.0129369" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="r_Ring_Distal" pos="6.25413e-05 0 -0.0258745" gravcomp="1">
+                          <inertial pos="-0.00452232 -0.00261989 -0.0121254" quat="0.634633 -0.0915234 0.0968285 0.761242" mass="0.00650951" diaginertia="5.45458e-07 5.01126e-07 3.14326e-07" />
+                          <joint name="r_Ring_Distal--Ring_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506254 1.36101e-07 -7.35729e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="r_Thumb_axis" pos="-0.0403593 -0.0128548 0.0384218" quat="0.488081 0.532913 -0.239627 -0.648352" gravcomp="1">
+                      <inertial pos="7.36614e-07 -0.0127284 0.0077996" quat="0.90682 0.421512 -0.00114761 0.00208364" mass="0.00876232" diaginertia="7.9766e-07 7.76944e-07 4.56571e-07" />
+                      <joint name="r_Thumb_axis--palm" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="0 -0.866025 0.5" />
+                      <geom pos="-2.0491e-07 -0.0143541 0.0211785" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb base" />
+                      <body name="r_Thumb_Methacarpal" pos="-0.00512514 -0.0143543 0.0211784" quat="0 -1 0 0" gravcomp="1">
+                        <inertial pos="0.00506187 -0.00020374 -0.0087338" quat="0.707662 0.0382635 -0.0379957 0.70449" mass="0.00441372" diaginertia="4.34031e-07 4.06754e-07 1.50155e-07" />
+                        <joint name="r_Thumb_Methacarpal--Thumb_axis" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="0.00506254 1.23613e-07 -0.010793" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb_phalanx" />
+                        <body name="r_Thumb_Proximal" pos="-0.000562562 -2.35897e-07 -0.0215861" gravcomp="1">
+                          <inertial pos="0.00506186 -0.000203737 -0.0087338" quat="0.707662 0.0382635 -0.0379957 0.70449" mass="0.00441372" diaginertia="4.34031e-07 4.06754e-07 1.50155e-07" />
+                          <joint name="r_Thumb_Proximal--Thumb_Methacarpal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="0.00506253 1.26601e-07 -0.010793" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="thumb_phalanx" />
+                          <body name="r_Thumb_Distal" pos="-6.23674e-05 6.16563e-07 -0.0215858" gravcomp="1">
+                            <inertial pos="0.00560256 -0.00262057 -0.0121248" quat="0.634633 -0.0915234 0.0968285 0.761242" mass="0.00650951" diaginertia="5.45458e-07 5.01126e-07 3.14326e-07" />
+                            <joint name="r_Thumb_Distal--Thumb_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                            <geom pos="0.00506251 -1.31623e-07 0" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                    <body name="r_Middle_Proximal" pos="-0.0230982 -0.0192207 0.084179" quat="0.00190282 -0.998097 -0.0435779 0.043578" gravcomp="1">
+                      <inertial pos="-0.00506279 -0.000180392 -0.0109167" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                      <joint name="r_Middle_Proximal--palm" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                      <geom pos="-0.00506247 0 -0.0129372" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                      <body name="r_Middle_Middle" pos="6.24843e-05 -1.52847e-07 -0.0258742" gravcomp="1">
+                        <inertial pos="-0.00506283 -0.000180213 -0.0109177" quat="0.709609 0.0289913 -0.0286909 0.703414" mass="0.00525864" diaginertia="5.65636e-07 5.33996e-07 1.82249e-07" />
+                        <joint name="r_Middle_Middle--Middle_Proximal" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                        <geom pos="-0.00506251 1.09878e-07 -0.0129382" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="phalanx" />
+                        <body name="r_Middle_Distal" pos="6.24995e-05 0 -0.0258752" gravcomp="1">
+                          <inertial pos="-0.00452227 -0.00261993 -0.0121249" quat="0.634633 -0.0915234 0.0968285 0.761242" mass="0.00650951" diaginertia="5.45458e-07 5.01126e-07 3.14326e-07" />
+                          <joint name="r_Middle_Distal--Middle_Middle" range="0 1.5708" actuatorfrcrange="-50 50" damping="0.2" axis="-1 0 0" />
+                          <geom pos="-0.00506248 0 -6.09795e-07" quat="1 0 0 0" type="mesh" rgba="0.75 0.75 0.75 1" mesh="tip" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    </body>
+    <light pos="0 1 2" dir="0 -0.5 -1" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3" castshadow="true" />
+    <light pos="1 -1 1.5" dir="-0.5 0.5 -1" diffuse="0.5 0.5 0.5" specular="0.2 0.2 0.2" castshadow="false" />
+    <camera name="front_view" mode="targetbody" target="chest_link" pos="-1.8 0 0.78" />
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+  </worldbody>
+  <keyframe>
+    <!-- Validator home == q_relaxed pada vanishing_pen_ik_fix.py. -->
+<key name="home" qpos="-0.018850 -0.031416 0.204204 0.015708 1.570800 -0.015708 -1.256640 1.570800 -0.785398 0.141372 0.000000 0.000000 0.000000 -0.043164 -0.273918 0.000002 0.000000 0.000006 0.000004 0.000001 0.000000 0.000000 0.000000 0.000004 0.000003 0.000001 0.031416 -1.570800 -0.015708 1.256640 -1.366596 -0.052591 0.261063 0.000802 0.000302 0.000049 0.000868 0.000180 -0.000025 0.000669 0.000261 0.000006 -0.033538 -0.275177 0.000202 0.000074 0.000606 0.000237 0.000039" /></keyframe>
+</mujoco>
