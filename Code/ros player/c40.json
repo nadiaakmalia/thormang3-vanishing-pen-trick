@@ -1,0 +1,123 @@
+{
+  "csv_sha256": "32cd75144b11a45778a314937b54e08e8ec45a1fa71fdd8f2092190eac2cef6c",
+  "flourish_end_s": 35.0,
+  "gesture_duration_s": 35.0,
+  "joints": {
+    "l_arm_el_y": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.25664,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.25664
+    },
+    "l_arm_finger45_p": {
+      "command_effort": 0.0,
+      "command_velocity_rad_s": 0.23,
+      "mapping_verified": true,
+      "max_rad": -1.2701360923693108,
+      "max_rate_rad_s": 0.23,
+      "max_tracking_error_rad": 0.1,
+      "min_rad": -3.141592653589793
+    },
+    "l_arm_index_p": {
+      "command_effort": 0.0,
+      "command_velocity_rad_s": 0.23,
+      "mapping_verified": true,
+      "max_rad": -1.2701360923693108,
+      "max_rate_rad_s": 0.23,
+      "max_tracking_error_rad": 0.1,
+      "min_rad": -3.141592653589793
+    },
+    "l_arm_middle_p": {
+      "command_effort": 0.0,
+      "command_velocity_rad_s": 0.23,
+      "mapping_verified": true,
+      "max_rad": -1.2701360923693108,
+      "max_rate_rad_s": 0.23,
+      "max_tracking_error_rad": 0.1,
+      "min_rad": -3.141592653589793
+    },
+    "l_arm_sh_p1": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    },
+    "l_arm_sh_p2": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    },
+    "l_arm_sh_r": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    },
+    "l_arm_thumb_p": {
+      "command_effort": 0.0,
+      "command_velocity_rad_s": 0.23,
+      "mapping_verified": true,
+      "max_rad": -0.15,
+      "max_rate_rad_s": 0.23,
+      "max_tracking_error_rad": 0.1,
+      "min_rad": -3.141592653589793
+    },
+    "r_arm_el_y": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.25664,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.25664
+    },
+    "r_arm_sh_p1": {
+      "command_effort": 20.7,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    },
+    "r_arm_sh_p2": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    },
+    "r_arm_sh_r": {
+      "command_effort": 10.35,
+      "command_velocity_rad_s": 0.7,
+      "mapping_verified": true,
+      "max_rad": 1.5708,
+      "max_rate_rad_s": 0.7,
+      "max_tracking_error_rad": 0.15,
+      "min_rad": -1.5708
+    }
+  },
+  "notes": "After right/left arm collision in the direct sim-delta candidate, all eight arm paths were restored to previously tried V22c robot joint values and stretched from 24 to 35 s. Three other fingers keep the previous CSV timing; ID106 releases from raw 1940 over 15 s at <=0.23 rad/s. Physical clearance of this retiming remains unverified. Left wrist, thumb side/flip and right Seed hand are absent; ID104 is held outside the CSV. ID106 actuator tracking does not establish thumb proximal/distal curl; test with a pen-shaped object at rest. Supervised physical trial only.",
+  "presentation_hold_s": 0.0,
+  "reference_sim_csv_sha256": "254179416fa83a12c83f4d36daad0b5deee34027107a6f3878d5f74cb4d0702c",
+  "robot_setup_approach_s": 18.0,
+  "scope": "cihuy_35s_gesture_12_motor_UNVALIDATED",
+  "source_csv_sha256": "a2ab8dc9064f7811801cbac20bad04c34d448dd955d0393b42b7e94ff13ccdd2",
+  "source_robot_arm_csv_sha256": "23384ff25aa65129c99578791088a3ca0887470439796e66539f3959851f201a",
+  "source_sim_csv_sha256": "3a8badabfb0cae049cf1765b02e67d7980cb75912a8a208bf78e962f6c617616"
+}
